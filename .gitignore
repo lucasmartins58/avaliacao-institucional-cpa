@@ -1,0 +1,26 @@
+# ============================================================
+#  avaliacao-cpa - arquivos que NAO vao para o GitHub
+# ============================================================
+
+# ---- SEGREDOS / config local (NUNCA versionar) ----
+/app/config.php
+
+# ---- DADOS PESSOAIS (LGPD) e credenciais - NUNCA versionar ----
+# alunos/docentes/colaboradores (CPF, e-mail), acesso da comissao, relatorios
+/app/data/
+
+# ---- Logs ----
+*.log
+
+# ---- Sistema operacional ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---- Editores ----
+.vscode/
+.idea/
+
+# Claude Code: configurações pessoais e cópias de trabalho
+.claude/settings.local.json
+.claude/worktrees/
