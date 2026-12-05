@@ -21,6 +21,7 @@ $pdo->exec("USE `{$c['nome']}`");
 foreach (array_filter(array_map('trim', explode(';', preg_replace('/--.*$/m', '', file_get_contents("$root/app/schema.sql"))))) as $sql) $pdo->exec($sql);
 
 function ler(string $f): array {
+    if (!is_file($f)) return []; // sem planilhas importadas: os cadastros são feitos pelo painel
     // Aceita CSV salvo pelo Excel em ANSI (Windows-1252) ou UTF-8 com/sem BOM
     $txt = file_get_contents($f);
     $txt = preg_replace('/^﻿/', '', $txt);
@@ -91,6 +92,7 @@ if (!$pdo->query('SELECT COUNT(*) FROM admins')->fetchColumn()) {
     $senha = substr(strtr(base64_encode(random_bytes(12)), '+/=', 'xyz'), 0, 14);
     $pdo->prepare('INSERT INTO admins (usuario, nome, senha_hash, criado_em) VALUES (?,?,?,NOW())')
         ->execute(['cpa@exemplo.edu.br', 'Coordenação CPA', password_hash($senha, PASSWORD_DEFAULT)]);
+    if (!is_dir($d)) mkdir($d, 0750, true);
     file_put_contents("$d/acesso_comissao_inicial.txt", "Usuário: cpa@exemplo.edu.br\nSenha: $senha\n\nTroque a senha em Configurações > Minha senha após o primeiro acesso (este arquivo é apagado sozinho).\n");
     $msgAdmin = "Usuário da comissão criado. Credenciais em app/data/acesso_comissao_inicial.txt\n";
 }
