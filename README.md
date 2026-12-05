@@ -47,11 +47,11 @@ O ponto central do projeto é que **nem quem tem acesso ao banco de dados conseg
 
 ```mermaid
 flowchart LR
-    P([Participante<br/>matrícula · e-mail · CPF]) -->|HMAC-SHA256<br/>chave fora do banco| H[["código irreversível"]]
-    H --> PART[(participacoes<br/><i>quem já respondeu</i>)]
-    P -->|respostas| RESP[(respostas<br/><i>o que foi respondido</i>)]
-    PART -. "sem chave em comum,<br/>sem data e hora" .- RESP
-    RESP --> PAINEL[Painel e relatórios<br/>só números agregados]
+    P(["Participante<br/>matrícula, e-mail ou CPF"]) -->|"HMAC-SHA256<br/>chave fora do banco"| H[["código irreversível"]]
+    H --> PART[("participacoes<br/>quem já respondeu")]
+    P -->|"respostas"| RESP[("respostas<br/>o que foi respondido")]
+    PART -.-|"sem chave em comum<br/>e sem data e hora"| RESP
+    RESP --> PAINEL["Painel e relatórios<br/>só números agregados"]
 ```
 
 - **Pseudônimo irreversível.** `participacoes` não guarda matrícula, e-mail nem CPF. Guarda um HMAC cuja chave fica num arquivo fora do banco. Isso basta para impedir resposta duplicada, mas não para identificar ninguém.
